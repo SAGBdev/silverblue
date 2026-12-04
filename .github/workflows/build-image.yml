@@ -17,6 +17,6 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u ${{ github.actor }} --password-stdin
       - name: Build and push image
         run: |
-          IMAGE_TAG="ghcr.io/${{ github.repository }}:latest"
+          IMAGE_TAG="ghcr.io/${GITHUB_REPOSITORY,,}:latest"
           podman build --pull=newer -t "$IMAGE_TAG" -f ./Containerfile .
           podman push "$IMAGE_TAG"
