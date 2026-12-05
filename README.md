@@ -36,14 +36,14 @@ The base is [`quay.io/fedora-ostree-desktops/silverblue`](https://quay.io/reposi
 
 ## How It Actually Gets Built
 
-On a schedule the image is built by GitHub Actions, which spawns a worker to handle the build — nothing has to happen on your local machine. It pulls the base Silverblue image, runs `scripts/build.sh` inside the container, and produces a new OCI image pushed to the [GitHub Container Registry](https://github.com/santigo-dev/st-fedora-silverblue/pkgs/container/st-fedora-silverblue) (`ghcr.io`).
+On a schedule the image is built by GitHub Actions, which spawns a worker to handle the build — nothing has to happen on your local machine. It pulls the base Silverblue image, runs `scripts/build.sh` inside the container, and produces a new OCI image pushed to the [GitHub Container Registry](https://github.com/santigo-dev/silverblue/pkgs/container/silverblue) (`ghcr.io`).
 
 On the machine itself, `bootc` takes over from there. It's not a package manager like `dnf`, but more like the tool that manages which full image you're booted into, handles rollbacks if something goes wrong, and keeps the system updated in the background through a systemd timer.
 
 The one manual step is right after a fresh install: switch over to this repo's image, and after that `bootc` takes care of staying up to date on its own:
 
 ```bash
-sudo bootc switch ghcr.io/santigo-dev/st-fedora-silverblue:latest
+sudo bootc switch ghcr.io/santigo-dev/silverblue:latest
 ```
 
 ### Automatic Updates
