@@ -15,7 +15,8 @@ Silverblue's image-based model keeps the base system read-only, so I manage syst
 The base is [`quay.io/fedora-ostree-desktops/silverblue`](https://quay.io/repository/fedora-ostree-desktops/silverblue), with the Fedora version set by `FEDORA_VERSION` in the `Containerfile` (currently `45`). On top of it:
 
 **Added:**
-- `just` as a command runner, `stow` for dotfile management.
+- `age` for file encryption.
+- `mise` (via COPR) for dev tool/runtime management and task running, `stow` for dotfile management.
 - `distrobox` for running other Linux environments in containers.
 - `git`, `ripgrep`, `rsync`, `tmux`, and `neovim` for remote development workflows.
 - `openssh-server` for optional SSH access to the machine.

@@ -17,6 +17,7 @@ EOF
 
 # COPR repositories, and other tools
 dnf -y copr enable alternateved/keyd
+dnf -y copr enable jdxcode/mise
 dnf -y copr enable scottames/ghostty
 dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
 
@@ -30,6 +31,7 @@ dnf -y remove \
 
 # 3. Package Installations
 dnf -y install \
+    age \
     code \
     containerd.io \
     distrobox \
@@ -50,8 +52,8 @@ dnf -y install \
     gpaste \
     gpaste-ui \
     iw \
-    just \
     keyd \
+    mise \
     neovim \
     openssh-server \
     ripgrep \
